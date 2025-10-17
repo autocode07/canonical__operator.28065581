@@ -1,0 +1,11 @@
+# You can configure git to automatically use this file with the following config:
+# git config --global blame.ignoreRevsFile .git-blame-ignore-revs
+
+# Code reformatting with Ruff formatter
+d8148ab41869f6119683cf42b7e6e574f1a99bf1
+
+# Move ops-scenario/* to ops-scenario/testing
+645daed566516b807027588b238f700042d89272
+
+# Merge ops-scenario into operator
+45353978b19903813105f0da6dbe0fd626edb99e
