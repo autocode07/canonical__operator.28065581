@@ -209,7 +209,56 @@ class ActionEvent(EventBase):
                 raised if a dict is passed with a key that fails to meet the format requirements.
             OSError: if extremely large (>100KB) results are provided.
         """
-        self.framework.model._backend.action_set(results)
+        import re
+    
+        # Reserved keys that Juju might inject
+        reserved_keys = {'Stdout', 'Stderr', 'Stdout-encoding', 'Stderr-encoding', 'ReturnCode'}
+    
+        # Pattern for valid keys: start/end with lowercase alphanumeric, contain only lowercase alphanumeric, hyphens, periods
+        key_pattern = re.compile(r'^[a-z0-9][a-z0-9\-\.]*[a-z0-9]$|^[a-z0-9]$')
+    
+        def flatten_dict(d: Dict[str, Any], prefix: str = '') -> Dict[str, str]:
+            """Recursively flatten a dictionary into dot-notation keys."""
+            flattened = {}
+        
+            for key, value in d.items():
+                # Build the full key path
+                full_key = f"{prefix}.{key}" if prefix else key
+            
+                # Validate key format
+                if not key_pattern.match(key):
+                    raise ValueError(f"Invalid key format: '{key}'. Keys must start and end with lowercase alphanumeric, and contain only lowercase alphanumeric, hyphens, and periods.")
+            
+                # Check for reserved keys
+                if full_key in reserved_keys:
+                    raise model.ModelError(f"Cannot use reserved key: '{full_key}'")
+            
+                if isinstance(value, dict):
+                    # Recursively flatten nested dictionaries
+                    nested_flattened = flatten_dict(value, full_key)
+                    for nested_key, nested_value in nested_flattened.items():
+                        if nested_key in flattened:
+                            raise ValueError(f"Duplicate key detected: '{nested_key}'")
+                        flattened[nested_key] = nested_value
+                else:
+                    # Convert value to string
+                    if full_key in flattened:
+                        raise ValueError(f"Duplicate key detected: '{full_key}'")
+                    flattened[full_key] = str(value)
+        
+            return flattened
+    
+        # Flatten the results
+        flattened_results = flatten_dict(results)
+    
+        # Check for size limit (approximately 100KB)
+        # Estimate size by summing lengths of keys and values
+        estimated_size = sum(len(k) + len(v) for k, v in flattened_results.items())
+        if estimated_size > 100000:  # 100KB
+            raise OSError("Results are too large (>100KB)")
+    
+        # Call the backend to set the results
+        self.framework.model._backend.action_set(flattened_results)
 
     def log(self, message: str):
         """Send a message that a user will see while the action is running.
