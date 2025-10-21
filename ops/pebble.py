@@ -596,21 +596,11 @@ class SystemInfo:
 class Warning:
     """Warning object."""
 
-    def __init__(
-        self,
-        message: str,
-        first_added: datetime.datetime,
-        last_added: datetime.datetime,
-        last_shown: Optional[datetime.datetime],
-        expire_after: str,
-        repeat_after: str,
-    ):
-        self.message = message
-        self.first_added = first_added
-        self.last_added = last_added
-        self.last_shown = last_shown
-        self.expire_after = expire_after
-        self.repeat_after = repeat_after
+    def __init__(self, message: str, first_added: datetime.datetime, last_added:
+        datetime.datetime, last_shown: Optional[datetime.datetime],
+        expire_after: str, repeat_after: str):
+        """TODO: Implement this function"""
+        pass
 
     @classmethod
     def from_dict(cls, d: _WarningDict) -> Warning:
@@ -2251,31 +2241,10 @@ class Client:
         """
         return self._services_action('restart', services, timeout, delay)
 
-    def _services_action(
-        self,
-        action: str,
-        services: Iterable[str],
-        timeout: Optional[float],
-        delay: float,
-    ) -> ChangeID:
-        if isinstance(services, (str, bytes)) or not hasattr(services, '__iter__'):
-            raise TypeError(
-                f'services must be of type Iterable[str], not {type(services).__name__}'
-            )
-
-        services = list(services)
-        for s in services:
-            if not isinstance(s, str):
-                raise TypeError(f'service names must be str, not {type(s).__name__}')
-
-        body = {'action': action, 'services': services}
-        resp = self._request('POST', '/v1/services', body=body)
-        change_id = ChangeID(resp['change'])
-        if timeout:
-            change = self.wait_change(change_id, timeout=timeout, delay=delay)
-            if change.err:
-                raise ChangeError(change.err, change)
-        return change_id
+    def _services_action(self, action: str, services: Iterable[str], timeout:
+        Optional[float], delay: float) ->ChangeID:
+        """TODO: Implement this function"""
+        pass
 
     def wait_change(
         self,

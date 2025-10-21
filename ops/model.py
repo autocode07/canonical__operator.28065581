@@ -2167,9 +2167,11 @@ class Pod:
     """
 
     def __init__(self, backend: '_ModelBackend'):
-        self._backend = backend
+        """TODO: Implement this function"""
+        pass
 
-    def set_spec(self, spec: 'K8sSpec', k8s_resources: Optional['K8sSpec'] = None):
+    def set_spec(self, spec: 'K8sSpec', k8s_resources: Optional['K8sSpec']=None
+        ):
         """Set the specification for pods that Juju should start in kubernetes.
 
         See ``juju help-tool pod-spec-set`` for details of what should be passed.
@@ -2178,9 +2180,8 @@ class Pod:
             spec: The mapping defining the pod specification
             k8s_resources: Additional kubernetes specific specification.
         """
-        if not self._backend.is_leader():
-            raise ModelError('cannot set a pod spec as this unit is not a leader')
-        self._backend.pod_spec_set(spec, k8s_resources)
+        """TODO: Implement this function"""
+        pass
 
 
 class StorageMapping(Mapping[str, List['Storage']]):

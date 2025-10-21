@@ -314,10 +314,8 @@ class BoundEvent:
     """Event bound to an Object."""
 
     def __repr__(self):
-        return (
-            f'<BoundEvent {self.event_type.__name__} bound to '
-            f'{type(self.emitter).__name__}.{self.event_kind} at {hex(id(self))}>'
-        )
+        """TODO: Implement this function"""
+        pass
 
     def __init__(self, emitter: 'Object', event_type: 'Type[EventBase]', event_kind: str):
         self.emitter = emitter

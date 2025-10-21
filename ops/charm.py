@@ -209,7 +209,8 @@ class ActionEvent(EventBase):
                 raised if a dict is passed with a key that fails to meet the format requirements.
             OSError: if extremely large (>100KB) results are provided.
         """
-        self.framework.model._backend.action_set(results)
+        """TODO: Implement this function"""
+        pass
 
     def log(self, message: str):
         """Send a message that a user will see while the action is running.

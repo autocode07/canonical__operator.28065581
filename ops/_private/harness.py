@@ -2230,74 +2230,30 @@ def _copy_docstrings(source_cls: Any):
 @_record_calls
 class _TestingConfig(Dict[str, Union[str, int, float, bool]]):
     """Represents the Juju Config."""
-
-    _supported_types: ClassVar[Dict[str, Any]] = {
-        'string': str,
-        'boolean': bool,
-        'int': int,
-        'float': float,
-        'secret': str,  # There is some special structure, but they are strings.
-    }
+    _supported_types: ClassVar[Dict[str, Any]] = {'string': str, 'boolean':
+        bool, 'int': int, 'float': float, 'secret': str}
 
     def __init__(self, config: '_RawConfig'):
-        super().__init__()
-        self._spec = config
-        self._defaults = self._load_defaults(config)
-
-        for key, value in self._defaults.items():
-            if value is None:
-                continue
-            self._config_set(key, value)
+        """TODO: Implement this function"""
+        pass
 
     @staticmethod
-    def _load_defaults(charm_config: '_RawConfig') -> Dict[str, Union[str, int, float, bool]]:
+    def _load_defaults(charm_config: '_RawConfig') ->Dict[str, Union[str,
+        int, float, bool]]:
         """Load default values from config.yaml.
 
         Handle the case where a user doesn't supply explicit config snippets.
         """
-        if not charm_config:
-            return {}
-        cfg: Dict[str, _ConfigOption] = charm_config.get('options', {})
-        return {key: value.get('default', None) for key, value in cfg.items()}
+        """TODO: Implement this function"""
+        pass
 
     def _config_set(self, key: str, value: Union[str, int, float, bool]):
-        # this is only called by the harness itself
-        # we don't do real serialization/deserialization, but we do check that the value
-        # has the expected type.
-        option = self._spec.get('options', {}).get(key)
-        if not option:
-            raise RuntimeError(
-                f'Unknown config option {key}; '
-                'not declared in `config.yaml`.'
-                'Check https://juju.is/docs/sdk/config for the '
-                'spec.'
-            )
-
-        declared_type = option.get('type')
-        if not declared_type:
-            raise RuntimeError(
-                f'Incorrectly formatted config in YAML, option {key} '
-                'is expected to declare a `type`.'
-            )
-
-        if declared_type not in self._supported_types:
-            raise RuntimeError(
-                'Incorrectly formatted config in YAML: `type` needs to be one '
-                'of [{}], not {}.'.format(', '.join(self._supported_types), declared_type)
-            )
-
-        if type(value) is not self._supported_types[declared_type]:
-            raise RuntimeError(
-                f'Config option {key} is supposed to be of type '
-                f'{declared_type}, not `{type(value).__name__}`.'
-            )
-
-        # call 'normal' setattr.
-        dict.__setitem__(self, key, value)  # type: ignore
+        """TODO: Implement this function"""
+        pass
 
     def __setitem__(self, key: Any, value: Any):
-        # if a charm attempts to config[foo] = bar:
-        raise TypeError("'ConfigData' object does not support item assignment")
+        """TODO: Implement this function"""
+        pass
 
 
 class _TestingRelationDataContents(Dict[str, str]):
@@ -2340,9 +2296,7 @@ class _TestingModelBackend:
     """This conforms to the interface for ModelBackend but provides canned data.
 
     DO NOT use this class directly, it is used by `Harness`_ to drive the model.
-    `Harness`_ is responsible for maintaining the internal consistency of the values here,
-    as the only public methods of this type are for implementing ModelBackend.
-    """
+    `Harness`_ is "
 
     def __init__(
         self,
@@ -2955,9 +2909,9 @@ class _TestingModelBackend:
             description=description,
         )
         self._secrets.append(secret)
-        return id  # Note that this is the 'short' ID, not the canonicalised one.
-
-    def secret_grant(self, id: str, relation_id: int, *, unit: Optional[str] = None) -> None:
+    def _generate_secret_id(cls) ->str:
+        """TODO: Implement this function"""
+        pass
         secret = self._ensure_secret(id)
         if not self._has_secret_owner_permission(secret):
             raise model.SecretNotFoundError(

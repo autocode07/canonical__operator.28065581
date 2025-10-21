@@ -135,7 +135,7 @@ _NOT_GIVEN = object()  # non-None default value sentinel
 
 
 # pyright: reportIncompatibleMethodOverride=false
-class _MockModelBackend(_ModelBackend):  # type: ignore
+class _MockModelBackend():  # type: ignore
     def __init__(
         self,
         state: "State",
@@ -606,12 +606,9 @@ class _MockModelBackend(_ModelBackend):  # type: ignore
         else:
             self._context.action_results = results
 
-    def action_fail(self, message: str = ""):
-        if not self._event.action:
-            raise ActionMissingFromContextError(
-                "not in the context of an action event: cannot action-fail",
-            )
-        self._context._action_failure_message = message
+    def action_fail(self, message: str=''):
+        """TODO: Implement this function"""
+        pass
 
     def action_log(self, message: str):
         if not self._event.action:
